@@ -1,0 +1,394 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+header h1 {
+  font-size: 3rem;
+  color: #ffcb05;
+  text-shadow: 3px 3px #2a75bb;
+}
+
+header p {
+  margin-top: 10px;
+  opacity: 0.8;
+}
+
+#pokemon-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  padding: 30px;
+}
+
+.card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+  border: 2px solid transparent;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  border-color: #ffcb05;
+  box-shadow: 0 0 20px rgba(255,203,5,0.4);
+}
+
+.card img {
+  width: 140px;
+  height: 140px;
+}
+
+.card h2 {
+  margin: 15px 0 5px;
+  text-transform: capitalize;
+}
+
+.number {
+  color: #eeeeee;
+  font-size: 14px;
+}
+
+.type {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  border-radius: 30px;
+  background: #ffcb05;
+  color: black;
+  font-weight: bold;
+}
+
+/* MODAL */
+
+#modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.modal-content {
+  width: 90%;
+  max-width: 500px;
+  background: #111827;
+  border-radius: 25px;
+  padding: 30px;
+  position: relative;
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+  transition: 0.4s;
+}
+
+.hidden-content {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modal-content img {
+  width: 180px;
+}
+
+.modal-content h2 {
+  margin: 15px 0;
+  text-transform: capitalize;
+  font-size: 2rem;
+}
+
+.info {
+  text-align: left;
+  margin-top: 20px;
+  line-height: 2;
+}
+
+.description {
+  margin-top: 20px;
+  background: rgba(255,255,255,0.05);
+  padding: 15px;
+  border-radius: 15px;
+}
+
+#close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: crimson;
+  color: white;
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* POKEBOLA */
+
+.pokeball-animation {
+  width: 180px;
+  height: 180px;
+  position: absolute;
+  animation: openBall 1s forwards;
+}
+
+.top {
+  width: 180px;
+  height: 90px;
+  background: red;
+  border-radius: 90px 90px 0 0;
+  position: absolute;
+  top: 0;
+  border: 5px solid black;
+  border-bottom: none;
+}
+
+.bottom {
+  width: 180px;
+  height: 90px;
+  background: white;
+  border-radius: 0 0 90px 90px;
+  position: absolute;
+  bottom: 0;
+  border: 5px solid black;
+  border-top: none;
+}
+
+.middle {
+  width: 180px;
+  height: 10px;
+  background: black;
+  position: absolute;
+  top: 85px;
+}
+
+.center {
+  width: 40px;
+  height: 40px;
+  background: white;
+  border: 6px solid black;
+  border-radius: 50%;
+  position: absolute;
+  top: 70px;
+  left: 70px;
+}
+
+@keyframes openBall {
+  0% {
+    transform: scale(0.3) rotate(0deg);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scale(1.1) rotate(180deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 768px) {
+
+  header h1 {
+    font-size: 2.2rem;
+  }
+
+  .card img {
+    width: 110px;
+    height: 110px;
+  }
+
+  .modal-content {
+    padding: 20px;
+  }
+
+}
+
+.search-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  padding: 0 20px;
+}
+
+#search {
+  width: 100%;
+  max-width: 500px;
+  padding: 15px 20px;
+  border: none;
+  outline: none;
+  border-radius: 40px;
+  font-size: 16px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 15px rgba(255,255,255,0.1);
+  transition: 0.3s;
+}
+
+#search::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+#search:focus {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px #ffcb05;
+}
+
+/* BOTÃO */
+
+#theme-toggle {
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 30px;
+  background: #ffcb05;
+  color: #111;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 15px;
+}
+
+#theme-toggle:hover {
+  transform: scale(1.05);
+}
+
+/* TRANSIÇÃO GLOBAL */
+
+body,
+.card,
+.modal-content,
+#search,
+header {
+  transition:
+    background 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* TEMA CLARO */
+
+body.light-theme {
+  background: linear-gradient(135deg, #dbeafe, #f8fafc);
+  color: #111827;
+}
+
+body.light-theme header h1 {
+  color: #ef4444;
+  text-shadow: none;
+}
+
+body.light-theme .card {
+  color: white;
+}
+
+body.light-theme #search {
+  background: rgba(255,255,255,0.8);
+  color: #111;
+}
+
+body.light-theme #search::placeholder {
+  color: rgba(0,0,0,0.5);
+}
+
+body.light-theme .modal-content {
+  color: white;
+}
+
+body.light-theme .description {
+  background: rgba(255,255,255,0.15);
+}
+
+body.light-theme #theme-toggle {
+  background: #1e293b;
+  color: white;
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0,0,0,0.3);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: gold;
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.3s;
+  backdrop-filter: blur(5px);
+}
+
+.favorite-btn:hover {
+  transform: scale(1.15);
+  background: rgba(0,0,0,0.5);
+}
+
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.filter-buttons button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+.filter-buttons button:hover {
+  transform: scale(1.05);
+}
+
+.active-filter {
+  background: #ffcb05 !important;
+  color: black !important;
+}

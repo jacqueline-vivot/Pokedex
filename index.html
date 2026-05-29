@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokédex</title>
+
+  <link
+  rel="icon"
+  type="image/png"
+  href="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png"
+>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <h1>Pokédex</h1>
+    <p>Explore os Pokémons da Pokédex</p>
+    <button id="theme-toggle">
+  🌙 Tema Escuro
+</button>
+  </header>
+
+  <div class="filter-buttons">
+
+  <button id="show-all" class="active-filter">
+    Todos
+  </button>
+
+  <button id="show-favorites">
+    ⭐ Favoritos
+  </button>
+
+</div>
+
+<div class="search-container">
+
+  <input
+    type="text"
+    id="search"
+    placeholder="Pesquisar Pokémon ou tipo..."
+  >
+
+</div>
+
+  <main>
+    <div id="pokemon-container"></div>
+  </main>
+
+  <!-- MODAL -->
+  <div id="modal" class="hidden">
+
+    <div class="pokeball-animation">
+      <div class="top"></div>
+      <div class="middle"></div>
+      <div class="bottom"></div>
+      <div class="center"></div>
+    </div>
+
+    <div class="modal-content hidden-content">
+
+      <button id="close-btn">✖</button>
+
+      <img id="modal-img" src="" alt="Pokemon">
+
+      <h2 id="modal-name"></h2>
+
+      <div class="info">
+        <p><strong>Número:</strong> <span id="modal-id"></span></p>
+        <p><strong>Tipo:</strong> <span id="modal-type"></span></p>
+        <p><strong>Altura:</strong> <span id="modal-height"></span></p>
+        <p><strong>Peso:</strong> <span id="modal-weight"></span></p>
+        <p><strong>Habilidade:</strong> <span id="modal-ability"></span></p>
+      </div>
+
+      <div class="description">
+        <h3>Descrição da Pokédex</h3>
+        <p id="modal-description"></p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
